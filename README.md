@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Blog
 
-## Getting Started
+A blog app built with Next.js 16 App Router, showing posts, comments,
+and authors from the DummyJSON API.
 
-First, run the development server:
+## Live Demo
+https://your-app.vercel.app  ← deploy-ku apram
 
-```bash
+## Features
+- Post list with URL-based pagination (`?page=2`)
+- Post detail page with comments and author info
+- Author pages listing their posts
+- Search with a no-JS form (`?q=love`)
+- Like button (client component with `useState`)
+- Loading skeletons, error pages with retry, custom 404 pages
+- Dynamic page titles with `generateMetadata`
+
+## Tech Stack
+- Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS
+- DummyJSON API
+
+## Run locally
+​```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+​```
+Open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## What I learned
+- **Metadata:** setting page titles with static `metadata` and dynamic
+  `generateMetadata`, plus a title template (`%s | My Blog`) in the root layout.
+- **Special files:** `loading.tsx` shows a skeleton while data loads (it wraps the
+  page in `<Suspense>`), `error.tsx` catches errors with a "Try again" button
+  (must be a client component), and `not-found.tsx` shows a custom 404 when
+  `notFound()` is called.
+- **TypeScript types:** defining types for API responses (`Post`, `User`,
+  `PostsResponse`) caught bugs early, like using an object as an array.
+- **Clean API layer:** keeping all fetch logic in `lib/api.ts` with `"use cache"`,
+  `res.ok` checks, and returning `null` on 404 so pages stay simple.
+- **Server vs Client components:** pages fetch data on the server; only
+  interactive parts (like the Like button) use `"use client"`.
+- **Parallel fetching:** `Promise.all` for independent requests, sequential
+  `await` only when one request needs another's result.
